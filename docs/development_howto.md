@@ -232,7 +232,8 @@ Evaluate:
 -   Available annotation space.
 -   Overall reading comfort.
 
-Repeat this assessment after significant changes to the shared layout or illustration conventions.
+The initial typography assessment was conducted on a reMarkable 2 using identical document content with 10 pt, 11 pt and 12 pt base font sizes.
+The respective evaluation scores were 30/40, 35/40 and 36/40. The 12 pt configuration was selected primarily because of its improved mathematical readability without an observed reduction in annotation space or general reading comfort.
 
 Record the resulting typographic decisions in the shared LaTeX configuration.
 
