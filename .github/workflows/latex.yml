@@ -70,12 +70,25 @@ jobs:
       - name: Verify LaTeX log
         working-directory: ${{ matrix.publication }}
         run: |
-          if grep -Ei \
+          status=0
+
+          grep -Ei \
             'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Label\(s\) may have changed' \
-            main.log; then
+            main.log || status=$?
+
+          case "$status" in
+            0)
               echo "Unresolved references or citations detected."
               exit 1
-          fi
+              ;;
+            1)
+              echo "Reference verification passed."
+              ;;
+            *)
+              echo "Failed to inspect the LaTeX log."
+              exit 1
+              ;;
+          esac
 
       # Preserve the compiled PDF as a downloadable workflow artifact.
       - name: Upload publication
