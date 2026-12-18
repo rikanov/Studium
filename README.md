@@ -38,7 +38,7 @@ Additional publications may be introduced as the scope of Studium expands.
 
 Publications are typeset using LaTeX, with particular attention to mathematical notation, technical illustrations, readability and consistent typography.
 
-The layout is optimized for portrait-oriented displays with a 4:3 aspect ratio, particularly the reMarkable 2 electronic paper tablet.
+The layout is optimized for portrait-oriented displays with a width-to-height ratio of 3:4, particularly the reMarkable 2 electronic paper tablet.
 
 The principal design objectives are:
 
