@@ -16,8 +16,8 @@ The principles of simplicity, consistency and avoidance of unnecessary complexit
 -   `modern_cpp/`: modern C++ learning materials.
 -   `mathematics/`: mathematical learning materials.
 -   `README.md`: project objectives and publication overview.
--   `development.md`: development methodology and quality requirements.
--   `development_howto.md`: practical development and publication procedures.
+-   `docs/development.md`: development methodology and quality requirements.
+-   `docs/development_howto.md`: practical development and publication procedures.
 
 Each publication shall have a modular LaTeX structure, with separate source files for chapters, illustrations and appendices where appropriate.
 
@@ -209,6 +209,6 @@ Studium complements rather than replaces project-specific specifications, archit
 
 Write documentation and commit messages in English.
 
-Maintain this document as the methodological reference and `development_howto.md` as the operational reference. Avoid unnecessary duplication between them.
+Maintain this document as the methodological reference and the [development handbook](development_howto.md) as the operational reference. Avoid unnecessary duplication between them.
 
 > Explore independently. Understand deeply. Document clearly. Verify rigorously. Refine continuously.
