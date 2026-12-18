@@ -1,0 +1,100 @@
+
+name: LaTeX CI
+
+# Define the events that trigger document verification.
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  # Allow manual execution from the GitHub Actions interface.
+  workflow_dispatch:
+
+# The workflow only requires read access to repository contents.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (${{ matrix.publication }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    # Build each publication independently.
+    strategy:
+      fail-fast: false
+      matrix:
+        publication:
+          - modern_cpp
+          - mathematics
+
+    steps:
+      # Retrieve the repository source files.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Install the LaTeX compiler, build tool and required packages.
+      - name: Install LaTeX dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-pictures \
+            lmodern
+
+      # Record compiler and build tool versions in the workflow log.
+      - name: Display tool versions
+        run: |
+          pdflatex --version
+          latexmk --version
+
+      # Compile the publication and resolve document dependencies.
+      - name: Compile publication
+        working-directory: ${{ matrix.publication }}
+        run: |
+          latexmk -pdf \
+            -interaction=nonstopmode \
+            -halt-on-error \
+            -file-line-error \
+            main.tex
+
+      # Reject unresolved references and citations after compilation.
+      - name: Verify LaTeX log
+        working-directory: ${{ matrix.publication }}
+        run: |
+          status=0
+
+          grep -Ei \
+            'undefined references|undefined citations|Reference .* undefined|Citation .* undefined|Label\(s\) may have changed' \
+            main.log || status=$?
+
+          case "$status" in
+            0)
+              echo "Unresolved references or citations detected."
+              exit 1
+              ;;
+            1)
+              echo "Reference verification passed."
+              ;;
+            *)
+              echo "Failed to inspect the LaTeX log."
+              exit 1
+              ;;
+          esac
+
+      # Preserve the compiled PDF as a downloadable workflow artifact.
+      - name: Upload publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: studium-${{ matrix.publication }}
+          path: ${{ matrix.publication }}/main.pdf
+          if-no-files-found: error
+          retention-days: 14
